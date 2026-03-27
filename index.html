@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PHC Connect — Smart Healthcare Monitoring</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="dot">🏥</div>
+      <div>
+        <div style="font-family:'DM Serif Display';font-size:20px">PHC Connect</div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:.1em">SMART HEALTHCARE MONITORING</div>
+      </div>
+    </div>
+    <p class="login-sub" style="margin-left:0;margin-top:6px;margin-bottom:28px">Connecting Primary Health Centers &amp; District Services</p>
+
+    <div class="field">
+      <label>Select Role</label>
+      <select id="roleSelect" onchange="updateDemoUser()">
+        <option value="doctor">🩺 Doctor</option>
+        <option value="phc_admin">🏥 PHC Admin</option>
+        <option value="ddhs_admin">🏛️ DDHS Admin</option>
+        <option value="community">👥 Community User</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Email / ID</label>
+      <input type="text" id="loginEmail" value="dr.ramesh@phc.gov.in" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPass" value="••••••••" />
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign in →</button>
+    <div class="login-footer">
+      Demo system · All data is illustrative<br/>
+      <span style="color:var(--accent)">PHC Connect v2.4</span>
+    </div>
+  </div>
+</div>
+
+<div id="appShell">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="icon">🏥</div>
+      <div>
+        <div class="name">PHC Connect</div>
+        <div class="tag">District Health Grid</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar" id="sidebarAvatar">DR</div>
+        <div>
+          <div class="user-name" id="sidebarName">Dr. Ramesh</div>
+          <div class="user-role" id="sidebarRole">Doctor · PHC Kallakurichi</div>
+        </div>
+        <div class="logout-btn" onclick="doLogout()" title="Logout">⏻</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="clockDisplay">--:--:--</div>
+        <div class="alert-bell" onclick="showPage('alerts')">🔔<span class="alert-dot"></span></div>
+        <span id="roleBadge" class="badge badge-info">Doctor</span>
+      </div>
+    </div>
+    <div class="content" id="mainContent">
+      </div>
+  </div>
+</div>
+
+<div id="toast">✅ <span id="toastMsg">Done</span></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-title" id="modalTitle">Modal</div>
+    <div id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
